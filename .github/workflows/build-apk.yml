@@ -2,7 +2,7 @@ name: Build Android APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, copilot/build-shared-money-apk-20261222]
   pull_request:
   workflow_dispatch:
 
