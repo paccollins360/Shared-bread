@@ -1,18 +1,26 @@
-# Shared Money Hub — Android APK (GitHub Actions)
+# Shared Money Hub — Android APK
 
-This folder is a ready-to-build Android project that wraps **Shared Money Hub** (`app/src/main/assets/index.html`) into an installable Android `.apk` using **GitHub Actions**. No Android Studio required!
+This repository packages `app/src/main/assets/index.html` in a lightweight Android WebView app. The included page is a starter screen; replace it with your Shared Money Hub interface to customize the app.
 
-## How to build your APK on GitHub
+## Build an APK on GitHub
 
-1. **Create a new repository** on [github.com](https://github.com/new) (e.g. `shared-money-hub`). Public or private both work.
-2. **Unzip** this archive on your computer.
-3. **Upload all files & folders inside** (including the hidden `.github` folder!) to the root of your new GitHub repo.
-   - Tip: If uploading through the GitHub website, make sure `.github/workflows/build-apk.yml` is created/uploaded too — hidden folders starting with `.` are sometimes skipped by drag-and-drop.
-4. Go to your repo's **Actions** tab on GitHub.
-5. Wait ~1–2 minutes for **Build Android APK** to finish with a green checkmark.
-6. Click the completed workflow run → scroll to **Artifacts** → download **SharedMoneyHub-debug-apk**.
-7. Unzip it to get `app-debug.apk`, send it to your Android phone, tap it, and install (allow "Install unknown apps" for your browser/Files app if prompted).
+The **Build Android APK** workflow runs on pushes to `main`, pull requests, and manual dispatch:
 
-## Updating the app later
+1. Open the repository's **Actions** tab and select **Build Android APK**.
+2. Select **Run workflow** to start a build manually, or wait for a push or pull request build.
+3. Open a successful run and download the **SharedMoneyHub-debug-apk** artifact.
+4. Extract `app-debug.apk`, transfer it to your Android device, and install it. Android may ask you to allow installs from that source.
 
-Replace `app/src/main/assets/index.html` with your updated HTML file and commit/push to `main` — GitHub will automatically build a fresh APK!
+## Build locally
+
+With JDK 17, Android SDK platform 35, and Gradle 8.7 installed, run:
+
+```sh
+gradle assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Customize the app
+
+Replace `app/src/main/assets/index.html` with your HTML, CSS, and JavaScript. The WebView enables JavaScript and DOM storage for local app data, while blocking file-URL cross-origin access. Commit the change to `main` to trigger a new APK build.
