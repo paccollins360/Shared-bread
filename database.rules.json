@@ -1,0 +1,12 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "hubs": {
+      "$hub": {
+        ".read": "$hub.matches(/^[a-f0-9]{32}$/)",
+        ".write": "$hub.matches(/^[a-f0-9]{32}$/)"
+      }
+    }
+  }
+}
