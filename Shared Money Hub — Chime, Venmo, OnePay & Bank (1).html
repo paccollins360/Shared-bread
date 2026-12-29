@@ -1457,6 +1457,10 @@
       }
 
       function downloadFile(filename, content, mime) {
+        if (window.AndroidBackup) {
+          window.AndroidBackup.saveFile(filename, content, mime);
+          return false;
+        }
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1466,11 +1470,13 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        return true;
       }
 
       function exportJSON() {
-        downloadFile('shared-money-hub-backup.json', JSON.stringify(state, null, 2), 'application/json');
-        showToast('Backup exported');
+        if (downloadFile('shared-money-hub-backup.json', JSON.stringify(state, null, 2), 'application/json')) {
+          showToast('Backup exported');
+        }
       }
 
       function exportCSV() {
@@ -1487,8 +1493,9 @@
           const amt = l.type === 'subtract' ? -l.amount : l.amount;
           return [date, time, `"${pName}"`, `"${accName}"`, l.type, amt.toFixed(2), `"${note}"`].join(',');
         });
-        downloadFile('shared-money-activity.csv', [header.join(','), ...rows].join('\n'), 'text/csv');
-        showToast('CSV exported');
+        if (downloadFile('shared-money-activity.csv', [header.join(','), ...rows].join('\n'), 'text/csv')) {
+          showToast('CSV exported');
+        }
       }
 
       // ---- Event Listeners ----
@@ -1794,6 +1801,10 @@
 
       // Initialize
       renderAll();
+      if (window.AndroidBackup) {
+        document.getElementById('btn-open-share').classList.add('hidden');
+        document.getElementById('sync-status').textContent = 'Local-only Android app. Sharing is available on the configured HTTPS website.';
+      }
       const room = new URLSearchParams(location.hash.slice(1)).get('hub');
       if (room !== null) {
         document.querySelector('main').classList.add('hidden');

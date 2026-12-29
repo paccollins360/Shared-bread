@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.sharedmoneyhub.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.sharedmoneyhub.app'
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    sourceSets {
+        main.assets.srcDir layout.buildDirectory.dir('generated/hubAssets')
+    }
+}
+
+def copyHubAssets = tasks.register('copyHubAssets', Copy) {
+    from(rootProject.projectDir) {
+        include 'Shared Money Hub — Chime, Venmo, OnePay & Bank (1).html'
+        rename { 'index.html' }
+    }
+    from(rootProject.projectDir) {
+        include 'shared-sync.js'
+    }
+    into layout.buildDirectory.dir('generated/hubAssets')
+}
+
+tasks.named('preBuild').configure {
+    dependsOn copyHubAssets
+}

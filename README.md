@@ -21,6 +21,8 @@ The first share copies the current browser data to the database. Opening a share
 - There is no automatic link revocation. To remove access, export a backup, delete the old hub in the Firebase console, and create a new shared hub and link. Deleting a hub is permanent unless you have a backup.
 - Shared edits require an internet connection. If two people edit at once, a conflicting edit is rejected rather than overwriting the other person's change; review the refreshed data and enter the change again. If a save cannot be confirmed, check the shared data before retrying.
 
-## Android
+## Build the local-only Android APK
 
-The included `SharedMoneyHub-debug-apk.zip` is an older prebuilt APK and does not contain these sharing changes. This repository does not currently include the Android `app` module or build workflow needed to rebuild it. Use the deployed website on Android for the current version.
+The **Build Android APK** GitHub Actions workflow runs on pushes, pull requests, or manually from the Actions tab. Open a successful run and download the `SharedMoneyHub-debug-apk` artifact; unzip it and install `app-debug.apk` on your Android device. It is a debug build and may require permission to install apps from the download source.
+
+The APK bundles the HTML app and stores its balances on that device only. It needs internet access to load its interface libraries. Sharing is not available in the APK: use the configured HTTPS website on Android for shared hubs. The included `SharedMoneyHub-debug-apk.zip` is an older prebuilt APK, not the output of this workflow.
